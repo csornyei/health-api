@@ -124,7 +124,7 @@ The response contains period metadata and sections for `recovery`, `sleep`, `sle
 
 ### Sleep reporting
 
-Sleep sessions are assigned to their wake-up date in `Europe/Budapest`, with daylight-saving changes applied. Start and end times are displayed in that timezone. Separate sessions on the same date, including naps, remain separate; sessions without both endpoints are excluded. InfluxDB stores the start as UTC and the end as Unix seconds. Offset-free sleep timestamps are interpreted as UTC.
+Sleep sessions are assigned to their wake-up date in `Europe/Budapest`, with daylight-saving changes applied. Start and end times are ISO 8601 timestamps with the local UTC offset, for example `2026-03-29T07:30:00+02:00`. Separate sessions on the same date, including naps, remain separate; sessions without both endpoints are excluded. InfluxDB stores the start as UTC and the end as Unix seconds. Offset-free sleep timestamps are interpreted as UTC.
 
 Sleep efficiency is total sleep divided by the exported in-bed duration when both values are valid. Older records lack in-bed duration, so their efficiency is `null` until re-ingested. Summary averages include the available session values.
 

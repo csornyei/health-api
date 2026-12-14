@@ -87,8 +87,8 @@ def read_sleep(
                 core_h=round(core, 2),
                 awake_h=round(awake, 2),
                 efficiency_pct=efficiency,
-                sleep_start=start_ts.strftime("%H:%M"),
-                sleep_end=end_dt.strftime("%H:%M"),
+                sleep_start=start_ts,
+                sleep_end=end_dt,
             )
         )
 

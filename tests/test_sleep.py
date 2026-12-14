@@ -45,9 +45,16 @@ def test_wake_dates_period_boundaries_and_same_day_sessions():
         row(None, "2026-01-06T06:00:00+00:00"),
     ]
     nights, summary, call = read(rows)
-    assert [(n.date, n.sleep_start, n.sleep_end) for n in nights] == [
-        ("2026-01-05", "22:00", "07:00"),
-        ("2026-01-05", "13:00", "14:00"),
+    assert [
+        (
+            n.date,
+            n.model_dump(mode="json")["sleep_start"],
+            n.model_dump(mode="json")["sleep_end"],
+        )
+        for n in nights
+    ] == [
+        ("2026-01-05", "2026-01-04T22:00:00+01:00", "2026-01-05T07:00:00+01:00"),
+        ("2026-01-05", "2026-01-05T13:00:00+01:00", "2026-01-05T14:00:00+01:00"),
     ]
     assert summary.avg_total_h == 7
     assert call.args[2] == {
@@ -68,7 +75,7 @@ def test_wake_dates_period_boundaries_and_same_day_sessions():
             date(2026, 3, 29),
             "2026-03-28T22:30:00+00:00",
             "2026-03-29T05:30:00+00:00",
-            ("23:30", "07:30"),
+            ("2026-03-28T23:30:00+01:00", "2026-03-29T07:30:00+02:00"),
             "2026-03-28T23:00:00+00:00",
             "2026-03-29T22:00:00+00:00",
         ),
@@ -76,7 +83,7 @@ def test_wake_dates_period_boundaries_and_same_day_sessions():
             date(2026, 10, 25),
             "2026-10-24T21:30:00+00:00",
             "2026-10-25T06:30:00+00:00",
-            ("23:30", "07:30"),
+            ("2026-10-24T23:30:00+02:00", "2026-10-25T07:30:00+01:00"),
             "2026-10-24T22:00:00+00:00",
             "2026-10-25T23:00:00+00:00",
         ),
@@ -84,7 +91,8 @@ def test_wake_dates_period_boundaries_and_same_day_sessions():
 )
 def test_dst_boundaries(day, start, end, expected, lower, upper):
     nights, _, call = read([row(start, end)], day, day)
-    assert (nights[0].sleep_start, nights[0].sleep_end) == expected
+    serialized = nights[0].model_dump(mode="json")
+    assert (serialized["sleep_start"], serialized["sleep_end"]) == expected
     assert call.args[2]["wake_start"] == int(datetime.fromisoformat(lower).timestamp())
     assert call.args[2]["wake_end"] == int(datetime.fromisoformat(upper).timestamp())
 

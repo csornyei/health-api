@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -35,8 +36,8 @@ class SleepNight(BaseModel):
     core_h: float
     awake_h: float
     efficiency_pct: float | None
-    sleep_start: str
-    sleep_end: str
+    sleep_start: datetime
+    sleep_end: datetime
 
 
 class SleepSummary(BaseModel):
